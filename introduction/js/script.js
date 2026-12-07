@@ -1,48 +1,51 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const sayHeyBtn = document.getElementById("sayHeyBtn");
-  const catModal = document.getElementById("catModal");
-  const closeModal = document.getElementById("closeModal");
-  const okBtn = document.getElementById("okBtn");
-  const petBtn = document.getElementById("petBtn");
-  const dialogText = document.getElementById("dialogText");
-  const kaomoji = document.querySelector(".kaomoji");
-  const glitterBg = document.getElementById("glitter-bg");
+  const glitterLayer = document.getElementById("glitter-layer");
+  if (!glitterLayer) return;
 
-  // Open pop-out dialog
-  sayHeyBtn.addEventListener("click", () => {
-    catModal.classList.remove("hidden");
-  });
+  const SPARKLE_COUNT = 36;
 
-  // Close pop-out dialog
-  const closeDialog = () => catModal.classList.add("hidden");
-  closeModal.addEventListener("click", closeDialog);
-  okBtn.addEventListener("click", closeDialog);
-  catModal.addEventListener("click", (e) => {
-    if (e.target === catModal) closeDialog();
-  });
-
-  // Interactive cat pet button
-  const messages = [
-    { face: "(=^･ｪ･^=)", text: "Purr~ Thanks for the headpats! ✨🐾" },
-    { face: "(=①ω①=)", text: "Meow! Wishing you a great day ahead! 💖" },
-    { face: "(^・ω・^ )", text: "Kitty approves! Happy coding! 💻✨" }
-  ];
-
-  petBtn.addEventListener("click", () => {
-    const pick = messages[Math.floor(Math.random() * messages.length)];
-    kaomoji.textContent = pick.face;
-    dialogText.textContent = pick.text;
-  });
-
-  // Light glitter sparkles in the background
-  const sparkles = ["✨", "⋆", "✦"];
-  for (let i = 0; i < 20; i++) {
-    const span = document.createElement("span");
-    span.className = "glitter";
-    span.textContent = sparkles[i % sparkles.length];
-    span.style.left = Math.random() * 100 + "vw";
-    span.style.top = Math.random() * 100 + "vh";
-    span.style.animationDelay = Math.random() * 3 + "s";
-    glitterBg.appendChild(span);
+  function createSparkle({ xPercent, yPercent, sizePx, durationSec, delaySec }) {
+    const sparkle = document.createElement("span");
+    sparkle.className = "sparkle";
+    sparkle.style.left = `${xPercent}%`;
+    sparkle.style.top = `${yPercent}%`;
+    sparkle.style.width = `${sizePx}px`;
+    sparkle.style.height = `${sizePx}px`;
+    sparkle.style.setProperty("--dur", `${durationSec}s`);
+    sparkle.style.animationDelay = `${delaySec}s`;
+    return sparkle;
   }
+
+  for (let i = 0; i < SPARKLE_COUNT; i++) {
+    glitterLayer.appendChild(
+      createSparkle({
+        xPercent: Math.random() * 100,
+        yPercent: Math.random() * 100,
+        sizePx: 4 + Math.random() * 7,
+        durationSec: 2.2 + Math.random() * 3.2,
+        delaySec: Math.random() * 3
+      })
+    );
+  }
+
+  document.addEventListener("click", (event) => {
+    const burstCount = 6;
+    const xPercent = (event.clientX / window.innerWidth) * 100;
+    const yPercent = (event.clientY / window.innerHeight) * 100;
+
+    for (let i = 0; i < burstCount; i++) {
+      const offsetX = (Math.random() - 0.5) * 4;
+      const offsetY = (Math.random() - 0.5) * 4;
+      const burstSparkle = createSparkle({
+        xPercent: Math.min(98, Math.max(2, xPercent + offsetX)),
+        yPercent: Math.min(98, Math.max(2, yPercent + offsetY)),
+        sizePx: 5 + Math.random() * 6,
+        durationSec: 1.4 + Math.random() * 1.2,
+        delaySec: 0
+      });
+
+      glitterLayer.appendChild(burstSparkle);
+      setTimeout(() => burstSparkle.remove(), 2200);
+    }
+  });
 });

@@ -1,21 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Izamhie R. Bernil">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Izamhie R. Bernil" />
   <title>Iza's Personal Profile</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/grid.css">
-  <link rel="stylesheet" href="css/flexbox.css">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/flexbox.css" />
+  <link rel="stylesheet" href="css/grid.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
+  <!-- Glitter Sparkle Layer (populated by js/script.js) -->
+  <div id="glitter-layer" class="glitter-layer" aria-hidden="true"></div>
 
   <div class="container">
+    <header class="site-header">
+      <div class="brand-group">
+        <!-- Delicate Pencil-Sketch Cat Accent -->
+        <svg class="cat-sketch" viewBox="0 0 120 110" width="64" height="58" role="img" aria-label="Pencil sketch of a cat">
+          <g fill="none" stroke="#6d3b4e" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Soft pencil shading -->
+            <ellipse cx="60" cy="64" rx="30" ry="26" stroke-width="1.3" stroke-dasharray="4 2" opacity="0.55" />
+            <!-- Left & right ears -->
+            <path d="M36 44 L30 16 L52 34" stroke-width="1.8" />
+            <path d="M37 39 L34 23 L47 35" stroke-width="1" opacity="0.65" />
+            <path d="M84 44 L90 16 L68 34" stroke-width="1.8" />
+            <path d="M83 39 L86 23 L73 35" stroke-width="1" opacity="0.65" />
+            <!-- Head & cheek sketch lines -->
+            <path d="M36 44 Q60 32 84 44 Q92 62 78 76 Q60 86 42 76 Q28 62 36 44 Z" stroke-width="1.8" />
+            <!-- Eyes -->
+            <path d="M46 56 Q50 52 54 56" stroke-width="1.8" />
+            <circle cx="50" cy="57" r="1.4" fill="#6d3b4e" />
+            <path d="M66 56 Q70 52 74 56" stroke-width="1.8" />
+            <circle cx="70" cy="57" r="1.4" fill="#6d3b4e" />
+            <!-- Nose & mouth -->
+            <path d="M58 63 L62 63 L60 66 Z" fill="#d97b9b" stroke="#6d3b4e" stroke-width="1.2" />
+            <path d="M60 66 Q56 71 52 69" stroke-width="1.5" />
+            <path d="M60 66 Q64 71 68 69" stroke-width="1.5" />
+            <!-- Whiskers -->
+            <path d="M24 58 L41 60" stroke-width="1.2" opacity="0.8" />
+            <path d="M23 65 L40 65" stroke-width="1.2" opacity="0.8" />
+            <path d="M96 58 L79 60" stroke-width="1.2" opacity="0.8" />
+            <path d="M97 65 L80 65" stroke-width="1.2" opacity="0.8" />
+            <!-- Curled tail sketch -->
+            <path d="M86 80 Q106 78 103 60 Q101 50 93 53" stroke-width="1.6" stroke-dasharray="5 2" />
+          </g>
+        </svg>
+        <h1>Personal Profile Web Page <span>✦</span></h1>
+      </div>
 
-    <header>
-      <h1>Personal Profile Web Page</h1>
-      <nav>
+      <nav aria-label="Primary Navigation">
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#education">Education</a></li>
@@ -28,78 +63,86 @@
       </nav>
     </header>
 
-    <div class="section" id="about">
-      <h2>About Me (Izamhie R. Bernil)</h2>
-      <p>Hi, I'm <span class="highlight">Iza</span>! I am an IT student who is learning web programming.</p>
-    </div>
+    <main class="profile-grid">
+      <section id="about" class="card about-card">
+        <h2>About Me (Izamhie R. Bernil)</h2>
+        <p>Hi, I'm <strong>Iza</strong>! I am an IT student who is learning web programming.</p>
+      </section>
 
-    <div class="section" id="education">
-      <h2>Education / Achievements</h2>
-      <table>
-        <tr>
-          <th>Item</th>
-          <th>Details</th>
-        </tr>
-        <tr>
-          <td>Nickname</td>
-          <td>Iza</td>
-        </tr>
-        <tr>
-          <td>Senior High School</td>
-          <td>BNHS, Taguig City</td>
-        </tr>
-        <tr>
-          <td>Strand</td>
-          <td>STEM</td>
-        </tr>
-        <tr>
-          <td>Course</td>
-          <td>Information Technology</td>
-        </tr>
-      </table>
-    </div>
+      <section id="education" class="card">
+        <h2>Education / Achievements</h2>
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nickname</td>
+              <td>Iza</td>
+            </tr>
+            <tr>
+              <td>Senior High School</td>
+              <td>BNHS, Taguig City</td>
+            </tr>
+            <tr>
+              <td>Strand</td>
+              <td>STEM</td>
+            </tr>
+            <tr>
+              <td>Course</td>
+              <td>Information Technology</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-    <div class="section" id="experience">
-      <h2>IT Experience</h2>
-      <p>In Grade 10, I learned <span class="highlight">basic HTML</span> in class. I have also experience like removing and putting back the parts of a system unit.</p>
-    </div>
+      <section id="experience" class="card">
+        <h2>IT Experience</h2>
+        <p>In Grade 10, I learned <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">basic HTML</a> in class. I have also experience like removing and putting back the parts of a system unit.</p>
+      </section>
 
-    <div class="section" id="hobbies">
-      <h2>Hobbies &amp; Interests</h2>
-      <ul class="chips">
-        <li>Watching K-dramas</li>
-        <li>Playing with my cats</li>
-      </ul>
-    </div>
+      <section id="hobbies" class="card">
+        <h2>Hobbies & Interests</h2>
+        <div class="pill-group">
+          <span class="pill">Watching K-dramas</span>
+          <span class="pill">Playing with my cats</span>
+        </div>
+      </section>
 
-    <div class="section" id="goals">
-      <h2>Goals in Life / Dream</h2>
-      <ul class="chips">
-        <li>Be financially stable</li>
-        <li>Own a home and a car</li>
-        <li>Build a career in data analytics</li>
-      </ul>
-    </div>
+      <section id="goals" class="card">
+        <h2>Goals in Life / Dream</h2>
+        <div class="pill-group">
+          <span class="pill">Be financially stable</span>
+          <span class="pill">Own a home and a car</span>
+          <span class="pill">Build a career in data analytics</span>
+        </div>
+      </section>
 
-    <div class="section" id="links">
-      <h2>Links</h2>
-      <ul class="link-list">
-        <li><a href="https://github.com/RAM-izamhie" target="_blank">My GitHub profile</a></li>
-        <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML Tutorial</a></li>
-        <li><a href="../home/index.html">Go to my home page</a></li>
-      </ul>
-    </div>
+      <section id="links" class="card">
+        <h2>Links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/RAM-izamhie" target="_blank" rel="noopener noreferrer">My GitHub profile</a></li>
+          <li><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">W3Schools HTML Tutorial</a></li>
+          <li><a href="../home/index.html">Go to my home page</a></li>
+        </ul>
+      </section>
 
-    <div class="section" id="gallery">
-      <h2>Picture Gallery</h2>
-      <img id="profile-photo" src="Intraa.jpg" alt="Intraa" width="300">
-    </div>
+      <section id="gallery" class="card gallery-card">
+        <h2>Picture Gallery</h2>
+        <figure class="gallery-frame">
+          <img src="Intraa.jpg" alt="Izamhie posing in a doorway frame" class="gallery-photo" />
+        </figure>
+      </section>
+    </main>
 
-    <footer>
-      <p>&copy; 2026 Izamhie R. Bernil</p>
+    <footer class="site-footer">
+      <p>© 2026 Izamhie R. Bernil ✦</p>
     </footer>
-
   </div>
 
+  <script src="js/script.js"></script>
 </body>
 </html>

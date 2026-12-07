@@ -3,216 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Izamhie R. Bernil">
-  <title>Iza's Personal Profile</title>
-  <style>
-    body { font-family: Arial, sans-serif; background-color: #f3e8ff; color: #333333; margin: 30px; }
-    h1, h2 { color: #5a2db0; }
-    .section { background-color: white; padding: 15px; border-radius: 10px; }
-    .highlight { color: #7e3ff2; font-weight: bold; }
-    #profile-photo { border-radius: 10px; border: 3px solid #7e3ff2; max-width: 100%; height: auto; }
-    table, th, td { border: 1px solid #999999; border-collapse: collapse; padding: 8px; }
-    th { background-color: #e0ccff; }
-
-    /* ===== CSS GRID: overall page layout ===== */
-    .container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "header    header"
-        "about     about"
-        "education experience"
-        "hobbies   goals"
-        "links     gallery"
-        "footer    footer";
-      gap: 20px;
-    }
-    header      { grid-area: header; }
-    #about      { grid-area: about; }
-    #education  { grid-area: education; }
-    #experience { grid-area: experience; }
-    #hobbies    { grid-area: hobbies; }
-    #goals      { grid-area: goals; }
-    #links      { grid-area: links; }
-    #gallery    { grid-area: gallery; }
-    footer      { grid-area: footer; }
-
-    /* ===== FLEXBOX: header and nav bar ===== */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    header h1 { margin: 0; }
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    nav a {
-      display: block;
-      background-color: #7e3ff2;
-      color: white;
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-    }
-    nav a:hover { background-color: #5a2db0; }
-
-    /* ===== FLEXBOX: hobbies and goals as chips ===== */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      list-style: none;
-      padding: 0;
-    }
-    .chips li {
-      background-color: #e0ccff;
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    /* ===== FLEXBOX: links list in a row ===== */
-    .link-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      list-style: none;
-      padding: 0;
-    }
-
-    /* ===== FLEXBOX: center the gallery photo ===== */
-    #gallery {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* ===== FLEXBOX: footer ===== */
-    footer {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #5a2db0;
-      color: white;
-      padding: 15px;
-      border-radius: 10px;
-    }
-
-    /* Single column on small screens */
-    @media (max-width: 700px) {
-      .container {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "header"
-          "about"
-          "education"
-          "experience"
-          "hobbies"
-          "goals"
-          "links"
-          "gallery"
-          "footer";
-      }
-      header { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+  <meta name="author" content="Izamhie R. Bernil and Krissh Zhenver Macatuggal">
+  <title>Pair Coding Live-Share — WEBPROG CF251</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
   <div class="container">
 
     <header>
-      <h1>Personal Profile Web Page</h1>
+      <h1>Pair Coding Live-Share</h1>
       <nav>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#pair-info">Pair Info</a></li>
+          <li><a href="#course-info">Course Info</a></li>
           <li><a href="#hobbies">Hobbies</a></li>
-          <li><a href="#goals">Goals</a></li>
+          <li><a href="#session-notes">Live-Share Notes</a></li>
           <li><a href="#links">Links</a></li>
-          <li><a href="#gallery">Gallery</a></li>
         </ul>
       </nav>
     </header>
 
-    <div class="section" id="about">
-      <h2>About Me (Izamhie R. Bernil)</h2>
-      <p>Hi, I'm <span class="highlight">Iza</span>! I am an IT student who is learning web programming.</p>
+    <div class="section" id="pair-info">
+      <h2>Pair Info — Ilagay dito ang pangalan ninyo</h2>
+      <form class="form-grid">
+        <div class="field">
+          <label for="person1-name">HI!! i am izamhie bernil from cf251</label>
+          <input type="text" id="person1-name" name="person1-name" value="Izamhie R. Bernil" placeholder="Ilagay dito ang buong pangalan o nickname mo">
+        </div>
+
+        <div class="field">
+          <label for="person2-name"> Krissh Zhenver D. Macatuggal</label>
+          <input type="text" id="person2-name" name="person2-name" value="Krissh Zhenver Macatuggal" placeholder="Ilagay dito ang buong pangalan o nickname ni Zhen">
+        </div>
+      </form>
     </div>
 
-    <div class="section" id="education">
-      <h2>Education / Achievements</h2>
-      <table>
-        <tr>
-          <th>Item</th>
-          <th>Details</th>
-        </tr>
-        <tr>
-          <td>Nickname</td>
-          <td>Iza</td>
-        </tr>
-        <tr>
-          <td>Senior High School</td>
-          <td>BNHS, Taguig City</td>
-        </tr>
-        <tr>
-          <td>Strand</td>
-          <td>STEM</td>
-        </tr>
-        <tr>
-          <td>Course</td>
-          <td>Information Technology</td>
-        </tr>
-      </table>
-    </div>
+    <div class="section" id="course-info">
+      <h2>We are from WEBPROG CF251, but technically our course is BS IT</h2>
+      <form class="form-grid">
+        <div class="field">
+          <label for="course-name">Course BS IT</label>
+          <input type="text" id="course-name" name="course-name" value="BS IT" readonly>
+        </div>
 
-    <div class="section" id="experience">
-      <h2>IT Experience</h2>
-      <p>In Grade 10, I learned <span class="highlight">basic HTML</span> in class. I have also experience like removing and putting back the parts of a system unit.</p>
+        <div class="field">
+          <label for="subject-code">Our subject for this activity is</label>
+          <input type="text" id="subject-code" name="subject-code" value="WEBPROG CF251" readonly>
+        </div>
+
+        <div class="field">
+          <label for="year-level">( 2nd Year)</label>
+          <input type="text" id="year-level" name="year-level" value="2nd Year" readonly>
+        </div>
+      </form>
     </div>
 
     <div class="section" id="hobbies">
-      <h2>Hobbies &amp; Interests</h2>
-      <ul class="chips">
-        <li>Watching K-dramas</li>
-        <li>Playing with my cats</li>
-      </ul>
+      <h2>Iza and krissh have same hobbies they like totravel and theylike to pet a cat</h2>
+      <form class="form-grid">
+        <div class="field">
+          <label for="hobby-1">Hobby 1 (Playing baseketball and  Riding A motorcycle)</label>
+          <input type="text" id="hobby-1" name="hobby-1" list="pair-hobby-list" placeholder="I-type dito ang unang hobby">
+        </div>
+
+        <div class="field">
+          <label for="hobby-2">Izamhie, My hobbies is jutswatching movies, reading boooks, travelling and specially takingcare of my cats</label>
+          <input type="text" id="hobby-2" name="hobby-2" list="pair-hobby-list" placeholder="I-type dito ang pangalawang hobby">
+        </div>
+
+        <div class="field">
+          <label for="hobby-3">Izamhie and krissh have share bond like going out</label>
+          <input type="text" id="hobby-3" name="hobby-3" list="pair-hobby-list" placeholder="I-type dito ang pangatlong hobby">
+        </div>
+      </form>
+
+      <datalist id="pair-hobby-list">
+        <option value="Traveling">
+        <option value="Playing with cats">
+        <option value="Cycling">
+        <option value="Riding a motorcycle">
+        <option value="Playing basketball">
+        <option value="Playing volleyball">
+        <option value="Going out with friends">
+        <option value="Watching K-dramas">
+      </datalist>
     </div>
 
-    <div class="section" id="goals">
-      <h2>Goals in Life / Dream</h2>
-      <ul class="chips">
-        <li>Be financially stable</li>
-        <li>Own a home and a car</li>
-        <li>Build a career in data analytics</li>
-      </ul>
+    <div class="section" id="session-notes">
+      <h2>This activity is Live Share activity for WEBPROG</h2>
+      <div class="field">
+        <label for="notes-box">Ano ang ginagawa ninyo ngayon sa live share? (Tulungan kung paano matatapos ang activity)</label>
+        <textarea id="notes-box" name="notes-box" rows="3" placeholder="Ilagay dito kung anong part ng HTML o page ang inaayos ninyo ngayon..."></textarea>
+      </div>
     </div>
 
     <div class="section" id="links">
-      <h2>Links</h2>
+      <h2>Quick Links</h2>
       <ul class="link-list">
-        <li><a href="https://github.com/RAM-izamhie" target="_blank">My GitHub profile</a></li>
+        <li><a href="https://github.com/RAM-izamhie" target="_blank">My GitHub Profile</a></li>
         <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML Tutorial</a></li>
-        <li><a href="../home/index.html">Go to my home page</a></li>
+        <li><a href="../home/index.html">Go to Home Page</a></li>
       </ul>
     </div>
 
-    <div class="section" id="gallery">
-      <h2>Picture Gallery</h2>
-      <img id="profile-photo" src="Intraa.jpg" alt="Intraa" width="300">
-    </div>
-
     <footer>
-      <p>&copy; 2026 Izamhie R. Bernil</p>
+      <p>© 2026 Izamhie R. Bernil and Krissh Zhenver Macatuggal Collaborative LiveShare Work for WEBPROGCF251</p>
     </footer>
 
   </div>

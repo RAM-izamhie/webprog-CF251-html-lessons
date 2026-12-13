@@ -1,0 +1,124 @@
+/* =========================================================
+   flexbox.css  -  layouts that use Flexbox
+   ========================================================= */
+
+/* ---------- Hero: name tag on the left, text on the right ---------- */
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 46vh;
+  padding: 4rem 6vw 2.5rem 4vw;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.8rem;
+  max-width: 560px;
+}
+
+.hero-text .caption {
+  text-align: left;
+}
+
+/* ---------- Section title spacing ---------- */
+.section-head {
+  padding: 3.2rem 0 0 2.4rem;
+}
+
+/* ---------- About: photos on the left, text on the right ---------- */
+.about-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 1rem 6vw 6rem;
+}
+
+.collage {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.collage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.col-a .photo-lilly {
+  margin-left: 2.5rem;
+}
+
+.col-b {
+  margin-top: 2rem;
+}
+
+.col-b .photo-road {
+  margin-left: 2rem;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.photo img {
+  width: clamp(150px, 17vw, 250px);
+}
+
+.about-text {
+  max-width: 420px;
+}
+
+/* ---------- Projects: picture on the left, text on the right ---------- */
+.projects-intro {
+  width: calc(100% - 2.4rem);   /* keeps a small gap on phones */
+  max-width: 640px;
+  margin: 2rem auto 0;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 3.5rem 6vw 0;
+}
+
+.project-img {
+  width: min(520px, 46%);
+}
+
+.project-text {
+  max-width: 460px;
+}
+
+/* little space at the bottom of the projects section */
+.projects {
+  padding-bottom: 7rem;
+}
+
+/* ---------- Reminder: text in the middle ---------- */
+.reminder {
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+
+.reminder-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 8vw 6rem;
+}
+
+.reminder-body .caption {
+  max-width: 620px;
+}

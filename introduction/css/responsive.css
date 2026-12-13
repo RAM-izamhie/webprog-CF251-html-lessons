@@ -1,0 +1,104 @@
+/* =========================================================
+   responsive.css  -  changes for tablets and phones
+   ========================================================= */
+
+/* ---------- Tablets and smaller (900px and below) ---------- */
+@media (max-width: 900px) {
+
+  /* Hero: stack the name tag and the text */
+  .hero-top {
+    flex-direction: column;
+    text-align: center;
+    padding: 4rem 6vw 2rem;
+    gap: 1.6rem;
+  }
+
+  .hero-text {
+    align-items: center;
+  }
+
+  .hero-text .caption {
+    text-align: center;
+  }
+
+  .flower-a { left: 8%; }
+  .flower-b { right: 4%; }
+
+  /* Photo strip: 2 x 2 */
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    height: 70vh;
+    gap: 0.8rem;
+  }
+
+  /* About: photos on top, text below */
+  .about-layout {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .about-text {
+    max-width: 560px;
+  }
+
+  /* Projects: picture on top, text below */
+  .project {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .project-img {
+    width: min(520px, 100%);
+  }
+
+  .project-text {
+    max-width: 560px;
+  }
+}
+
+/* ---------- Phones (560px and below) ---------- */
+@media (max-width: 560px) {
+
+  .section-head {
+    padding: 3rem 0 0 1.2rem;
+  }
+
+  /* smaller decorations so they don't cover the text */
+  .tulips { width: 80px; }
+  .lily   { width: 70px; top: 10vh; }
+  .heart  { width: 56px; }
+  .hibiscus,
+  .bow-gingham { width: 110px; }
+  .swirl  { display: none; }
+
+  /* collage: keep photos side by side, remove the offsets */
+  .collage {
+    gap: 0.8rem;
+  }
+
+  .collage-col {
+    gap: 0.9rem;
+  }
+
+  .col-a .photo-lilly,
+  .col-b .photo-road {
+    margin-left: 0;
+  }
+
+  .col-b {
+    margin-top: 1.5rem;
+  }
+
+  .photo img {
+    width: 42vw;
+  }
+
+  .caption {
+    padding: 1rem 1.2rem;
+  }
+
+  .project-text .caption {
+    text-align: center;
+  }
+}

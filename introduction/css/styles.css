@@ -1,0 +1,285 @@
+/* =========================================================
+   styles.css  -  colors, fonts, decorations, components
+   (layout is in flexbox.css and grid.css,
+    screen sizes are in responsive.css)
+   ========================================================= */
+
+/* ---------- 1. Variables (easy to change colors here) ---------- */
+:root {
+  --berry: #8e1c2b;
+  --berry-dark: #7d1422;
+  --coral: #e0685a;
+  --pink-button: #d98390;
+  --panel: rgba(150, 38, 52, 0.62);
+  --white: #ffffff;
+
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-ui: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- 2. Reset / base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--white);
+  background: #f9b79c;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 3. Sections (each one uses the peach gradient) ---------- */
+.section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: #f9b79c url('../images/bg-gradient.jpg') center / cover no-repeat;
+}
+
+/* Everything with .content sits above the decorations */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- 4. Decorations (flowers, bows, hearts) ---------- */
+.deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* hero decorations */
+.tulips   { left: -1.5vw; top: 3vh;  width: clamp(100px, 11vw, 170px); }
+.flower   { width: clamp(130px, 15vw, 230px); top: -6vh; }
+.flower-a { left: 29%; }
+.flower-b { right: 10%; transform: rotate(180deg); }
+.lily     { right: -2vw; top: 15vh; width: clamp(90px, 10vw, 150px); }
+
+/* decorations used in About / Projects / Reminder */
+.bow-outline { left: 0;       top: 0;      width: clamp(60px, 7vw, 100px); }
+.swirl       { left: 30%;     top: 0;      width: clamp(150px, 20vw, 300px); }
+.blossoms    { right: 0;      top: 0;      width: clamp(200px, 42vw, 620px); }
+.heart       { left: -1vw;    top: 28vh;   width: clamp(70px, 8vw, 120px); }
+.hibiscus    { left: -1vw;    bottom: -2vh; width: clamp(110px, 12vw, 190px); }
+.bow-gingham { right: -1vw;   bottom: -2vh; width: clamp(150px, 18vw, 280px); }
+
+/* ---------- 5. Hero: name tag, button, text ---------- */
+.name-tag {
+  position: relative;
+  width: clamp(220px, 26vw, 340px);
+  aspect-ratio: 612 / 236;
+}
+
+.name-tag img {
+  width: 100%;
+  height: 100%;
+}
+
+.name-tag h1 {
+  position: absolute;
+  inset: 0;
+  padding-left: 9%;
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.9vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 1px 4px rgba(120, 20, 30, 0.35);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 3.2rem;
+  border-radius: 999px;
+  background: var(--pink-button);
+  color: var(--berry-dark);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(130, 30, 45, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #e697a3;
+  transform: translateY(-2px);
+}
+
+/* ---------- 6. Caption text box (readable white text) ---------- */
+.caption {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 1.2rem 1.6rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(80, 10, 20, 0.35);
+  box-shadow: 0 6px 18px rgba(130, 30, 45, 0.18);
+}
+
+/* ---------- 7. Section title (the little "search bar") ---------- */
+.search-bar {
+  position: relative;
+  width: clamp(230px, 24vw, 340px);
+  aspect-ratio: 629 / 151;
+  background: url('../images/search-bar.png') center / 100% 100% no-repeat;
+  font-family: var(--font-ui);
+}
+
+.search-bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6%;
+  width: 66%;
+  display: flex;
+  align-items: center;
+  font-size: clamp(1rem, 1.9vw, 1.7rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+/* ---------- 8. Photos ---------- */
+.zoomable {
+  cursor: zoom-in;
+}
+
+.photo img {
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(120, 30, 40, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.photo img:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.meet {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+/* ---------- 9. Projects ---------- */
+.project-img {
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(120, 30, 40, 0.28);
+}
+
+.project-text h3 {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  color: var(--berry);
+}
+
+.project-text .caption {
+  text-align: left;
+}
+
+/* ---------- 10. Footer + back-to-top button ---------- */
+.site-footer {
+  padding: 1.4rem 1rem;
+  text-align: center;
+  background: var(--berry);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #ffe3dc;
+}
+
+.to-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--berry);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 1.3rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 11. Fade-in on scroll (JS adds / removes .hidden) ---------- */
+.fade {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade.hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* ---------- 12. Photo zoom (lightbox) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(60, 10, 20, 0.85);
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 13. Keyboard focus + reduced motion ---------- */
+a:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade, .btn, .photo img { transition: none; }
+}

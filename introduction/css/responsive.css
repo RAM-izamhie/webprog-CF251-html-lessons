@@ -1,104 +1,365 @@
 /* =========================================================
-   responsive.css  -  changes for tablets and phones
+   responsive.css  -  phones and tall screens
+   When the screen is taller than it is wide, script.js adds the
+   class "portrait" to <body> and the book becomes 720 x 1280.
    ========================================================= */
 
-/* ---------- Tablets and smaller (900px and below) ---------- */
-@media (max-width: 900px) {
+/* ---------- Decorations ---------- */
+body.portrait .decor i:nth-child(2) { left: 230px; top: -130px; }
+body.portrait .decor i:nth-child(3) { right: -70px; top: -30px; width: 400px; height: 396px; }
+body.portrait .decor i:nth-child(4) { top: 590px; }
+body.portrait .decor i:nth-child(5) { left: -60px; bottom: -70px; width: 280px; height: 285px; }
+body.portrait .decor i:nth-child(6) { right: -20px; bottom: -24px; width: 300px; height: 206px; }
+body.portrait .decor i:nth-child(7) { left: 40px; top: 760px; }
 
-  /* Hero: stack the name tag and the text */
-  .hero-top {
-    flex-direction: column;
-    text-align: center;
-    padding: 4rem 6vw 2rem;
-    gap: 1.6rem;
-  }
-
-  .hero-text {
-    align-items: center;
-  }
-
-  .hero-text .caption {
-    text-align: center;
-  }
-
-  .flower-a { left: 8%; }
-  .flower-b { right: 4%; }
-
-  /* Photo strip: 2 x 2 */
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    height: 70vh;
-    gap: 0.8rem;
-  }
-
-  /* About: photos on top, text below */
-  .about-layout {
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  .about-text {
-    max-width: 560px;
-  }
-
-  /* Projects: picture on top, text below */
-  .project {
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-
-  .project-img {
-    width: min(520px, 100%);
-  }
-
-  .project-text {
-    max-width: 560px;
-  }
+/* ---------- Page title ---------- */
+body.portrait .search-title {
+  left: 36px;
+  top: 44px;
+  width: 400px;
+  height: 96px;
 }
 
-/* ---------- Phones (560px and below) ---------- */
-@media (max-width: 560px) {
+body.portrait .search-title span {
+  font-size: 34px;
+}
 
-  .section-head {
-    padding: 3rem 0 0 1.2rem;
-  }
+/* ---------- Text sizes ---------- */
+body.portrait .caption {
+  font-size: 36px;
+}
 
-  /* smaller decorations so they don't cover the text */
-  .tulips { width: 80px; }
-  .lily   { width: 70px; top: 10vh; }
-  .heart  { width: 56px; }
-  .hibiscus,
-  .bow-gingham { width: 110px; }
-  .swirl  { display: none; }
+body.portrait .big-caption {
+  width: 640px;
+  font-size: 46px;
+}
 
-  /* collage: keep photos side by side, remove the offsets */
-  .collage {
-    gap: 0.8rem;
-  }
+body.portrait .note {
+  width: 640px;
+  min-height: 407px;
+  font-size: 40px;
+}
 
-  .collage-col {
-    gap: 0.9rem;
-  }
+body.portrait .pill {
+  font-size: 28px;
+  padding: 18px 40px;
+}
 
-  .col-a .photo-lilly,
-  .col-b .photo-road {
-    margin-left: 0;
-  }
+body.portrait .pill.small {
+  font-size: 24px;
+  padding: 14px 34px;
+}
 
-  .col-b {
-    margin-top: 1.5rem;
-  }
+body.portrait .round {
+  width: 68px;
+  height: 68px;
+  font-size: 44px;
+}
 
-  .photo img {
-    width: 42vw;
-  }
+/* ---------- Page areas ---------- */
+body.portrait .page-body {
+  left: 40px;
+  right: 40px;
+  top: 190px;
+  bottom: 170px;
+  flex-direction: column;
+  gap: 34px;
+}
 
-  .caption {
-    padding: 1rem 1.2rem;
-  }
+body.portrait .book-nav {
+  bottom: 44px;
+}
 
-  .project-text .caption {
-    text-align: center;
+/* ---------- Home ---------- */
+body.portrait .tulips      { left: -34px; top: 60px; width: 170px; }
+body.portrait .flower-top  { left: 290px; top: -100px; width: 240px; }
+body.portrait .lily-top    { left: 520px; top: -70px; width: 220px; }
+body.portrait .flower-edge { right: -90px; top: 230px; width: 220px; }
+
+/* on a phone the home page stacks: photo, name, text, menu */
+body.portrait .page-home.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 90px 40px 44px;
+}
+
+body.portrait .polaroid {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 370px;
+  flex-shrink: 0;
+}
+
+body.portrait .name-block {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 620px;
+  height: 230px;
+  flex-shrink: 0;
+}
+
+body.portrait .name-heart {
+  width: 230px;
+}
+
+body.portrait .name-label {
+  left: 150px;
+  top: 112px;
+  width: 470px;
+  height: 100px;
+  font-size: 38px;
+}
+
+body.portrait .home-text {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 620px;
+  font-size: 34px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+body.portrait .home-nav {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  flex-shrink: 0;
+}
+
+body.portrait .home-nav .pill {
+  width: 100%;
+  padding: 16px 0;
+}
+
+/* the 5th button (Guestbook) sits in the middle of the last row */
+body.portrait .home-nav .pill:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 12px);
+}
+
+/* ---------- About Me ---------- */
+body.portrait .about-body {
+  gap: 30px;
+}
+
+body.portrait .about-photo {
+  width: 290px;
+  padding: 12px 12px 54px;
+}
+
+body.portrait .note-about {
+  width: 650px;
+  padding: 60px 64px 54px;
+  font-size: 33px;
+}
+
+body.portrait .note-about .about-text {
+  font-size: 30px;
+}
+
+/* ---------- Hobbies ---------- */
+body.portrait .hobbies-body {
+  gap: 28px;
+}
+
+body.portrait .hobbies-left {
+  gap: 28px;
+}
+
+body.portrait .mini-polaroid {
+  width: 250px;
+}
+
+body.portrait .mini-polaroid img {
+  height: 230px;
+}
+
+body.portrait .polaroid-pair {
+  grid-template-columns: repeat(2, 250px);
+  gap: 32px;
+}
+
+/* ---------- Projects ---------- */
+body.portrait .project-body {
+  gap: 30px;
+}
+
+body.portrait .project-img {
+  width: 620px;
+}
+
+body.portrait .project-text {
+  width: 640px;
+}
+
+body.portrait .project-text h3 {
+  text-align: center;
+  font-size: 44px;
+}
+
+body.portrait .project-text .caption {
+  text-align: center;
+  font-size: 33px;
+}
+
+/* ---------- Socials ---------- */
+body.portrait .social-grid {
+  grid-template-columns: 1fr;
+  gap: 26px;
+  width: 640px;
+}
+
+body.portrait .social-card {
+  flex-direction: row;
+  gap: 24px;
+  padding: 22px 28px;
+  text-align: left;
+}
+
+body.portrait .social-icon {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+body.portrait .social-text {
+  flex: 1;
+}
+
+body.portrait .social-open {
+  font-size: 20px;
+}
+
+/* ---------- Reminder ---------- */
+body.portrait .footer-line {
+  bottom: 270px;
+  font-size: 20px;
+}
+
+/* ---------- Guestbook ---------- */
+body.portrait .gb-layout {
+  flex-direction: column;
+  gap: 22px;
+  max-height: none;
+}
+
+body.portrait .gb-form {
+  flex: 0 0 auto;
+  padding: 24px 32px 22px;
+  gap: 8px;
+}
+
+body.portrait .gb-form h3,
+body.portrait .gb-head h3 {
+  font-size: 36px;
+}
+
+body.portrait .field label,
+body.portrait .stars legend {
+  font-size: 24px;
+}
+
+body.portrait .field input,
+body.portrait .field textarea {
+  padding: 10px 16px;
+  font-size: 26px;
+}
+
+body.portrait .stars-row label {
+  font-size: 58px;
+}
+
+body.portrait .stars-word {
+  font-size: 24px;
+}
+
+body.portrait .gb-status {
+  min-height: 30px;
+  font-size: 22px;
+}
+
+body.portrait .gb-form .pill {
+  padding: 14px 0;
+  font-size: 28px;
+}
+
+body.portrait .gb-panel {
+  flex: 1;
+  min-height: 230px;
+  padding: 20px 20px 22px 26px;
+}
+
+body.portrait .gb-total,
+body.portrait .gb-avg {
+  font-size: 24px;
+}
+
+body.portrait .gb-name { font-size: 26px; }
+body.portrait .gb-stars { font-size: 28px; }
+body.portrait .gb-comment { font-size: 25px; }
+body.portrait .gb-date,
+body.portrait .gb-delete { font-size: 20px; }
+body.portrait .gb-empty { font-size: 28px; }
+
+/* ---------- Photo viewer ---------- */
+body.portrait .viewer-row {
+  gap: 0;
+  transform: translateY(-54%);
+}
+
+body.portrait .viewer-frame {
+  width: 620px;
+}
+
+body.portrait .viewer-photo {
+  height: 760px;
+}
+
+/* arrows sit on top of the photo corners so the photo can stay big */
+body.portrait .viewer-row .round.big {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 80px;
+  height: 80px;
+  margin-top: -40px;
+  opacity: 0.92;
+}
+
+body.portrait .viewer-prev { left: 8px; }
+body.portrait .viewer-next { right: 8px; }
+
+body.portrait .viewer-dots {
+  bottom: 70px;
+}
+
+body.portrait .viewer-count {
+  bottom: 28px;
+  font-size: 20px;
+}
+
+/* ---------- People who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .leaf-front::after,
+  .pill,
+  .round,
+  .mini-polaroid,
+  .stars-row label,
+  .photo-enter-active,
+  .photo-leave-active,
+  .social-card {
+    transition: none;
   }
 }

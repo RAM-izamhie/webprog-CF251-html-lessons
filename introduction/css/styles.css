@@ -1,15 +1,17 @@
 /* =========================================================
    styles.css  -  colors, fonts, decorations, components
-   (layout is in flexbox.css and grid.css,
-    screen sizes are in responsive.css)
+   (layouts are in flexbox.css and grid.css,
+    phone / tablet changes are in responsive.css)
    ========================================================= */
 
-/* ---------- 1. Variables (easy to change colors here) ---------- */
+/* ---------- 1. Variables (change colors here) ---------- */
 :root {
   --berry: #8e1c2b;
   --berry-dark: #7d1422;
   --coral: #e0685a;
-  --pink-button: #d98390;
+  --pink: #e9a1a8;
+  --pink-hover: #f2b4ba;
+  --cream: #fffaf4;
   --panel: rgba(150, 38, 52, 0.62);
   --white: #ffffff;
 
@@ -25,129 +27,125 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
+  overflow: hidden;           /* the site never scrolls */
 }
 
 body {
+  position: fixed;            /* keeps the oversized book from stretching the phone screen */
+  inset: 0;
+  width: 100%;
   font-family: var(--font-body);
   color: var(--white);
-  background: #f9b79c;
-  line-height: 1.5;
+  background: #f9b79c url('../images/bg-gradient.jpg') center / cover no-repeat;
+  line-height: 1.4;
 }
 
 img {
   display: block;
   max-width: 100%;
-  height: auto;
 }
 
-/* ---------- 3. Sections (each one uses the peach gradient) ---------- */
-.section {
-  position: relative;
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 3. The stage (the book) ---------- */
+/* JavaScript sets --scale so the 1280 x 720 book fits any screen */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
   overflow: hidden;
-  min-height: 100vh;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: center;
   background: #f9b79c url('../images/bg-gradient.jpg') center / cover no-repeat;
 }
 
-/* Everything with .content sits above the decorations */
-.content {
-  position: relative;
-  z-index: 2;
+.book {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;        /* gives the page turn its 3D depth */
 }
 
-/* ---------- 4. Decorations (flowers, bows, hearts) ---------- */
-.deco {
+/* ---------- 4. Pages ---------- */
+.page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #f9b79c url('../images/bg-gradient.jpg') center / cover no-repeat;
+}
+
+.page.is-active {
+  display: block;
+}
+
+.page:focus {
+  outline: none;
+}
+
+/* ---------- 5. Decorations (flowers, bows, hearts) ---------- */
+/* each page has the same 7 <i> pieces inside .decor */
+.decor i {
   position: absolute;
   z-index: 1;
   pointer-events: none;
-  user-select: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
-/* hero decorations */
-.tulips   { left: -1.5vw; top: 3vh;  width: clamp(100px, 11vw, 170px); }
-.flower   { width: clamp(130px, 15vw, 230px); top: -6vh; }
-.flower-a { left: 29%; }
-.flower-b { right: 10%; transform: rotate(180deg); }
-.lily     { right: -2vw; top: 15vh; width: clamp(90px, 10vw, 150px); }
-
-/* decorations used in About / Projects / Reminder */
-.bow-outline { left: 0;       top: 0;      width: clamp(60px, 7vw, 100px); }
-.swirl       { left: 30%;     top: 0;      width: clamp(150px, 20vw, 300px); }
-.blossoms    { right: 0;      top: 0;      width: clamp(200px, 42vw, 620px); }
-.heart       { left: -1vw;    top: 28vh;   width: clamp(70px, 8vw, 120px); }
-.hibiscus    { left: -1vw;    bottom: -2vh; width: clamp(110px, 12vw, 190px); }
-.bow-gingham { right: -1vw;   bottom: -2vh; width: clamp(150px, 18vw, 280px); }
-
-/* ---------- 5. Hero: name tag, button, text ---------- */
-.name-tag {
-  position: relative;
-  width: clamp(220px, 26vw, 340px);
-  aspect-ratio: 612 / 236;
+.decor i:nth-child(1) {          /* outline bow, top-left */
+  left: -6px; top: -4px; width: 96px; height: 100px;
+  background-image: url('../images/bow-outline.png');
+}
+.decor i:nth-child(2) {          /* wavy lines, top */
+  left: 340px; top: -125px; width: 260px; height: 315px;
+  background-image: url('../images/swirl.png');
+  transform: rotate(90deg);
+}
+.decor i:nth-child(3) {          /* berry vine, top-right */
+  right: -26px; top: -14px; width: 470px; height: 466px;
+  background-image: url('../images/vine-berries.png');
+}
+.decor i:nth-child(4) {          /* gingham heart, left */
+  left: -18px; top: 250px; width: 124px; height: 119px;
+  background-image: url('../images/heart-gingham.png');
+}
+.decor i:nth-child(5) {          /* red flower, bottom-left */
+  left: -46px; bottom: -64px; width: 250px; height: 255px;
+  background-image: url('../images/hibiscus.png');
+}
+.decor i:nth-child(6) {          /* gingham bow, bottom-right */
+  right: -16px; bottom: -20px; width: 330px; height: 226px;
+  background-image: url('../images/bow-gingham.png');
+}
+.decor i:nth-child(7) {          /* ribbon line, middle-left */
+  left: 90px; top: 300px; width: 230px; height: 278px;
+  background-image: url('../images/swirl.png');
+  transform: rotate(-70deg);
+  opacity: 0.8;
 }
 
-.name-tag img {
-  width: 100%;
-  height: 100%;
-}
-
-.name-tag h1 {
+/* ---------- 6. Page title (the little "search bar") ---------- */
+.search-title {
   position: absolute;
-  inset: 0;
-  padding-left: 9%;
-  font-family: var(--font-head);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.9vw, 2.3rem);
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--white);
-  text-shadow: 0 1px 4px rgba(120, 20, 30, 0.35);
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.85rem 3.2rem;
-  border-radius: 999px;
-  background: var(--pink-button);
-  color: var(--berry-dark);
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  box-shadow: 0 6px 16px rgba(130, 30, 45, 0.25);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.btn:hover,
-.btn:focus-visible {
-  background: #e697a3;
-  transform: translateY(-2px);
-}
-
-/* ---------- 6. Caption text box (readable white text) ---------- */
-.caption {
-  background: var(--panel);
-  border-radius: 18px;
-  padding: 1.2rem 1.6rem;
-  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.45;
-  text-align: center;
-  text-shadow: 0 1px 3px rgba(80, 10, 20, 0.35);
-  box-shadow: 0 6px 18px rgba(130, 30, 45, 0.18);
-}
-
-/* ---------- 7. Section title (the little "search bar") ---------- */
-.search-bar {
-  position: relative;
-  width: clamp(230px, 24vw, 340px);
-  aspect-ratio: 629 / 151;
+  left: 42px;
+  top: 34px;
+  z-index: 3;
+  width: 330px;
+  height: 79px;
   background: url('../images/search-bar.png') center / 100% 100% no-repeat;
   font-family: var(--font-ui);
 }
 
-.search-bar span {
+.search-title span {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -155,131 +153,812 @@ img {
   width: 66%;
   display: flex;
   align-items: center;
-  font-size: clamp(1rem, 1.9vw, 1.7rem);
+  font-size: 28px;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--coral);
 }
 
-/* ---------- 8. Photos ---------- */
-.zoomable {
-  cursor: zoom-in;
+/* ---------- 7. Text boxes ---------- */
+.caption {
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 22px 30px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(80, 10, 20, 0.35);
+  box-shadow: 0 8px 22px rgba(130, 30, 45, 0.2);
 }
 
-.photo img {
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(120, 30, 40, 0.25);
+.big-caption {
+  width: 780px;
+  max-width: 100%;
+  font-size: 42px;
+}
+
+/* torn paper note */
+.note {
+  width: 600px;
+  min-height: 381px;
+  padding: 62px 78px 56px;
+  background: url('../images/paper-note.png') center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7a2e3a;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.3;
+  filter: drop-shadow(0 8px 14px rgba(130, 30, 45, 0.22));
+}
+
+/* About Me: the note holds nickname, course, school and a short intro */
+.note-about {
+  width: 680px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 66px 84px 58px;
+  text-align: left;
+  font-size: 31px;
+}
+
+.note-about .info {
+  line-height: 1.25;
+}
+
+.note-about strong {
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.note-about .about-text {
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 1.28;
+}
+
+/* the flat photo card next to the note */
+.about-photo {
+  width: 310px;
+  flex-shrink: 0;
+  padding: 14px 14px 64px;
+  background: var(--cream);
+  box-shadow: 0 12px 26px rgba(110, 25, 40, 0.3);
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 497 / 586;
+  object-fit: cover;
+}
+
+/* ---------- 8. Buttons ---------- */
+.pill {
+  border: 0;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--berry-dark);
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(130, 30, 45, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pill.small {
+  padding: 12px 30px;
+  font-size: 20px;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  background: var(--pink-hover);
+  transform: translateY(-3px);
+}
+
+.round {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--berry);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 38px;
+  line-height: 1;
+  padding-bottom: 6px;
+  box-shadow: 0 6px 14px rgba(80, 10, 20, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.round.big {
+  width: 72px;
+  height: 72px;
+  font-size: 46px;
+}
+
+.round:hover,
+.round:focus-visible {
+  background: var(--berry-dark);
+  transform: scale(1.1);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 4px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* ---------- 9. Home page ---------- */
+.home-deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tulips      { left: -28px;  top: 70px;  width: 165px; }
+.flower-top  { left: 380px;  top: -95px; width: 240px; }
+.lily-top    { left: 940px;  top: -75px; width: 200px; }
+.flower-edge { right: -80px; top: 110px; width: 220px; transform: rotate(-20deg); }
+
+.polaroid {
+  position: absolute;
+  left: 175px;
+  top: 100px;
+  z-index: 3;
+  width: 340px;
+  padding: 16px 16px 72px;
+  background: var(--cream);
+  box-shadow: 0 14px 30px rgba(110, 25, 40, 0.35);
+  transform: rotate(-9deg);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 497 / 586;
+  object-fit: cover;
+}
+
+.name-block {
+  position: absolute;
+  left: 630px;
+  top: 108px;
+  z-index: 3;
+  width: 540px;
+  height: 200px;
+}
+
+.name-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 205px;
+}
+
+.name-label {
+  position: absolute;
+  left: 135px;
+  top: 98px;
+  width: 400px;
+  height: 86px;
+  background: url('../images/label-coral.png') center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 33px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 1px 4px rgba(120, 20, 30, 0.4);
+}
+
+.home-text {
+  position: absolute;
+  left: 690px;
+  top: 348px;
+  z-index: 3;
+  width: 510px;
+  text-align: left;
+}
+
+.home-nav .pill {
+  width: 188px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------- 10. Hobbies: mini polaroids ---------- */
+.mini-polaroid {
+  width: 210px;
+  padding: 12px 12px 14px;
+  border: 0;
+  background: var(--cream);
+  color: var(--berry);
+  box-shadow: 0 10px 22px rgba(110, 25, 40, 0.3);
   transition: transform 0.25s ease;
 }
 
-.photo img:hover {
-  transform: scale(1.03) rotate(-1deg);
+.mini-polaroid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
 
-.meet {
-  font-family: var(--font-body);
+.mini-polaroid span {
+  display: block;
+  margin-top: 10px;
+  font-size: 24px;
   font-weight: 700;
-  font-size: clamp(1.3rem, 2vw, 1.8rem);
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--berry);
 }
 
-/* ---------- 9. Projects ---------- */
+.tilt-left  { transform: rotate(-6deg); }
+.tilt-right { transform: rotate(5deg); }
+
+.mini-polaroid:hover,
+.mini-polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* ---------- 11. Projects ---------- */
 .project-img {
-  border-radius: 8px;
-  box-shadow: 0 10px 26px rgba(120, 30, 40, 0.28);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(110, 25, 40, 0.35);
 }
 
 .project-text h3 {
-  margin-bottom: 0.6rem;
+  margin-bottom: 12px;
   font-family: var(--font-head);
+  font-size: 38px;
   font-weight: 500;
-  font-size: clamp(1.4rem, 2vw, 1.8rem);
-  color: var(--berry);
+  color: var(--berry-dark);
 }
 
 .project-text .caption {
   text-align: left;
+  font-size: 29px;
 }
 
-/* ---------- 10. Footer + back-to-top button ---------- */
-.site-footer {
-  padding: 1.4rem 1rem;
+/* ---------- 12. Socials ---------- */
+.social-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 22px 28px;
+  border-radius: 28px;
+  background: var(--cream);
+  border: 3px dashed var(--coral);
+  color: var(--berry);
+  text-decoration: none;
   text-align: center;
-  background: var(--berry);
-  font-family: var(--font-ui);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  color: #ffe3dc;
+  box-shadow: 0 12px 26px rgba(110, 25, 40, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.to-top {
-  position: fixed;
-  right: 1.2rem;
-  bottom: 1.2rem;
-  z-index: 50;
-  width: 44px;
-  height: 44px;
+.social-card:hover,
+.social-card:focus-visible {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 18px 32px rgba(110, 25, 40, 0.38);
+}
+
+.social-icon {
+  width: 104px;
+  height: 104px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: var(--berry);
   color: var(--white);
+}
+
+.social-icon svg {
+  width: 58px;
+  height: 58px;
+}
+
+.social-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-name {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.social-handle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #9a4a55;
+}
+
+.social-open {
+  padding: 8px 26px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--berry-dark);
   font-family: var(--font-ui);
-  font-size: 1.3rem;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  font-size: 17px;
+  font-weight: 700;
 }
 
-.to-top.show {
-  opacity: 1;
-  pointer-events: auto;
+/* ---------- 13. Reminder page footer ---------- */
+.footer-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 112px;
+  z-index: 3;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--berry);
 }
 
-/* ---------- 11. Fade-in on scroll (JS adds / removes .hidden) ---------- */
-.fade {
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.fade.hidden {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-/* ---------- 12. Photo zoom (lightbox) ---------- */
-.lightbox {
-  position: fixed;
+/* ---------- 14. Photo viewer ---------- */
+.viewer {
+  position: absolute;
   inset: 0;
-  z-index: 100;
+  z-index: 40;
+  background: rgba(70, 10, 24, 0.93);
+}
+
+.viewer[hidden] {
+  display: none;
+}
+
+.viewer-close {
+  position: absolute;
+  right: 30px;
+  top: 22px;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--berry);
+  font-family: var(--font-ui);
+  font-size: 36px;
+  line-height: 1;
+  padding-bottom: 4px;
+}
+
+.viewer-frame {
+  width: 780px;
+  padding: 18px 18px 8px;
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.viewer-photo {
+  height: 470px;
+  background: #f1dfd2;
+}
+
+.viewer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-frame figcaption {
+  min-height: 48px;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.viewer-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+}
+
+.viewer-dot {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.viewer-dot.is-on {
+  background: var(--white);
+  transform: scale(1.3);
+}
+
+.viewer-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffe3dc;
+}
+
+/* photo changes with a soft fade (Vue <transition name="photo">) */
+.photo-enter-active,
+.photo-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.photo-enter-from,
+.photo-leave-to {
+  opacity: 0;
+}
+
+/* text for screen readers only (hidden on screen) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 14b. Guestbook (built with Vue, see js/components.js) ---------- */
+.gb-form {
+  padding: 22px 28px 20px;
+  background: var(--cream);
+  color: var(--berry-dark);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(110, 25, 40, 0.3);
+  font-family: var(--font-ui);
+}
+
+.gb-form h3 {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--berry);
+}
+
+.field label,
+.stars legend {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--berry-dark);
+}
+
+.field .count {
+  font-weight: 400;
+  color: #9a5a63;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--pink);
+  border-radius: 12px;
+  background: var(--white);
+  color: #4a1620;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #b58c92;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 3px solid var(--coral);
+  outline-offset: 1px;
+  border-color: var(--berry);
+}
+
+/* the 1 - 5 stars */
+.stars {
+  border: 0;
+}
+
+.stars-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: rgba(60, 10, 20, 0.85);
-  cursor: zoom-out;
+  gap: 2px;
 }
 
-.lightbox img {
-  max-width: 100%;
-  max-height: 90vh;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+.stars-row label {
+  font-size: 40px;
+  line-height: 1;
+  color: #e6d2ce;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
 }
 
-/* ---------- 13. Keyboard focus + reduced motion ---------- */
-a:focus-visible {
-  outline: 3px solid var(--berry);
-  outline-offset: 3px;
+.stars-row label.on {
+  color: #f0a52e;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .fade, .btn, .photo img { transition: none; }
+.stars-row label:hover {
+  transform: scale(1.15);
+}
+
+.stars-row input:focus-visible + label {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.stars-word {
+  margin-left: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.gb-status {
+  min-height: 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gb-error  { color: #b3122b; }
+.gb-thanks { color: #1d6b45; }
+
+.gb-form .pill {
+  padding: 12px 0;
+  font-size: 20px;
+}
+
+/* the list of messages */
+.gb-panel {
+  padding: 20px 22px 22px 26px;
+  background: var(--panel);
+  border-radius: 22px;
+  box-shadow: 0 8px 22px rgba(130, 30, 45, 0.2);
+  font-family: var(--font-ui);
+}
+
+.gb-head h3 {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.gb-total {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.gb-avg {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffe27a;
+}
+
+.gb-list {
+  list-style: none;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) transparent;
+}
+
+.gb-list:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+.gb-entry {
+  padding: 12px 16px 10px;
+  background: var(--cream);
+  color: #4a1620;
+  border-radius: 14px;
+}
+
+.gb-name {
+  font-size: 19px;
+  color: var(--berry);
+  overflow-wrap: anywhere;
+}
+
+.gb-stars {
+  flex-shrink: 0;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #f0a52e;
+}
+
+.gb-comment {
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.gb-date {
+  font-size: 14px;
+  color: #9a5a63;
+}
+
+.gb-delete {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--berry);
+  text-decoration: underline;
+}
+
+.gb-empty {
+  margin: auto;
+  padding: 0 20px;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* ---------- 15. Page turn (the opening book) ---------- */
+.leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform-origin: left center;          /* the page turns around its left edge */
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.3, 1);
+  pointer-events: none;
+}
+
+.leaf.is-open {
+  transform: rotateY(-180deg);
+}
+
+.leaf.no-anim {
+  transition: none;
+}
+
+.leaf * {
+  pointer-events: none;
+}
+
+.leaf-front,
+.leaf-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 0 34px rgba(80, 10, 20, 0.4);
+}
+
+/* the back of the paper */
+.leaf-back {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(0deg, rgba(190, 90, 100, 0.07) 0 2px, transparent 2px 30px),
+    linear-gradient(90deg, #f6c7b5, #fbe3d4 60%, #f4b9a6);
+}
+
+/* shadow that grows while the page turns */
+.leaf-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(60, 0, 10, 0), rgba(60, 0, 10, 0.32));
+  opacity: 0;
+  transition: opacity 1.15s ease;
+}
+
+.leaf.is-open .leaf-front::after {
+  opacity: 1;
+}
+
+/* ---------- 16. Butterflies, fairies, sparkles ---------- */
+.magic {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  opacity: 0;
+  animation: fly var(--dur) ease-in-out var(--delay) forwards;
+}
+
+.fly svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bob {
+  animation: bob 0.6s ease-in-out infinite alternate;
+}
+
+.wl,
+.wr {
+  transform-box: view-box;
+  transform-origin: 50px 38px;
+  animation: flap 0.2s ease-in-out infinite alternate;
+}
+
+.wr {
+  animation-name: flap;
+}
+
+.fairy .wl,
+.fairy .wr {
+  transform-origin: 40px 44px;
+  animation-duration: 0.28s;
+}
+
+.spark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: twinkle var(--dur) ease-in-out var(--delay) forwards;
+}
+
+@keyframes fly {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.4); }
+  12%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+}
+
+@keyframes bob {
+  from { transform: translateY(-9px); }
+  to   { transform: translateY(9px); }
+}
+
+@keyframes flap {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0.28); }
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  40%  { opacity: 1; transform: scale(1) rotate(90deg); }
+  100% { opacity: 0; transform: scale(0.2) rotate(180deg); }
 }

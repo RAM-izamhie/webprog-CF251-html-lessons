@@ -2,16 +2,16 @@
    grid.css  -  layouts that use CSS Grid
    ========================================================= */
 
-/* ---------- Hero photo strip: 4 photos side by side ---------- */
-.gallery {
+/* ---------- Socials: 3 cards side by side ---------- */
+.social-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
-  height: 54vh;
+  grid-template-columns: repeat(3, 290px);
+  gap: 38px;
 }
 
-.gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;   /* crops the photo so it fills the box */
+/* ---------- Hobbies: the two small polaroids ---------- */
+.polaroid-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 210px);
+  gap: 40px;
 }

@@ -2,123 +2,149 @@
    flexbox.css  -  layouts that use Flexbox
    ========================================================= */
 
-/* ---------- Hero: name tag on the left, text on the right ---------- */
-.hero-top {
+/* ---------- Home: the 4 menu buttons ---------- */
+.home-nav {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 52px;
+  z-index: 3;
   display: flex;
+  justify-content: space-around;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  min-height: 46vh;
-  padding: 4rem 6vw 2.5rem 4vw;
 }
 
-.hero-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.8rem;
-  max-width: 560px;
-}
-
-.hero-text .caption {
-  text-align: left;
-}
-
-/* ---------- Section title spacing ---------- */
-.section-head {
-  padding: 3.2rem 0 0 2.4rem;
-}
-
-/* ---------- About: photos on the left, text on the right ---------- */
-.about-layout {
+/* ---------- The content area of every page ---------- */
+.page-body {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 130px;
+  bottom: 118px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
-  padding: 1rem 6vw 6rem;
+  gap: 50px;
 }
 
-.collage {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.6rem;
-}
-
-.collage-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-
-.col-a .photo-lilly {
-  margin-left: 2.5rem;
-}
-
-.col-b {
-  margin-top: 2rem;
-}
-
-.col-b .photo-road {
-  margin-left: 2rem;
-}
-
-.photo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.photo img {
-  width: clamp(150px, 17vw, 250px);
-}
-
-.about-text {
-  max-width: 420px;
-}
-
-/* ---------- Projects: picture on the left, text on the right ---------- */
-.projects-intro {
-  width: calc(100% - 2.4rem);   /* keeps a small gap on phones */
-  max-width: 640px;
-  margin: 2rem auto 0;
-}
-
-.project {
+/* ---------- Back / Home / Next buttons ---------- */
+.book-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
-  padding: 3.5rem 6vw 0;
+  gap: 18px;
+}
+
+/* ---------- About Me: photo left, note right ---------- */
+.about-body {
+  gap: 46px;
+}
+
+/* ---------- Hobbies ---------- */
+.hobbies-body {
+  gap: 36px;
+}
+
+.hobbies-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+
+.pill-row {
+  display: flex;
+  gap: 18px;
+}
+
+/* ---------- Projects: picture left, text right ---------- */
+.project-body {
+  gap: 56px;
 }
 
 .project-img {
-  width: min(520px, 46%);
+  width: 540px;
+  flex-shrink: 0;
 }
 
 .project-text {
-  max-width: 460px;
+  width: 500px;
 }
 
-/* little space at the bottom of the projects section */
-.projects {
-  padding-bottom: 7rem;
+/* ---------- Guestbook: form on the left, messages on the right ---------- */
+.gb-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
 }
 
-/* ---------- Reminder: text in the middle ---------- */
-.reminder {
+.gb-form {
+  flex: 0 0 500px;
   display: flex;
   flex-direction: column;
-  min-height: 80vh;
+  gap: 10px;
 }
 
-.reminder-body {
-  display: flex;
+.gb-panel {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.gb-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-entry {
+  flex-shrink: 0;
+}
+
+.gb-entry-top,
+.gb-entry-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Photo viewer: arrow - photo - arrow ---------- */
+.viewer-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-52%);
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 8vw 6rem;
+  gap: 26px;
 }
 
-.reminder-body .caption {
-  max-width: 620px;
+.viewer-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }

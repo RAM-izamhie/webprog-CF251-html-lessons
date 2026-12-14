@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Izamhie Bernil's personal profile website.">
+  <meta name="description" content="Izamhie Bernil's personal profile website. Turn the pages to explore.">
   <title>Izamhie Bernil | Profile</title>
 
   <!-- Fonts (Google Fonts) -->
@@ -19,141 +19,258 @@
 </head>
 <body>
 
-  <!-- ===================== HERO ===================== -->
-  <header class="section hero" id="home">
-    <img class="deco tulips" src="images/tulips.png" alt="">
-    <img class="deco flower flower-a" src="images/flower-red.png" alt="">
-    <img class="deco flower flower-b" src="images/flower-red.png" alt="">
-    <img class="deco lily" src="images/lily.png" alt="">
+  <!-- The "stage" is the book. JavaScript scales it to fit any screen, so nothing scrolls. -->
+  <div class="stage" id="stage">
+    <div class="book" id="book">
 
-    <div class="hero-top content">
-      <div class="name-tag">
-        <img src="images/name-tag.png" alt="">
-        <h1>Izamhie<br>Bernil</h1>
-      </div>
+      <!-- ===================== PAGE 1: HOME (cover) ===================== -->
+      <section class="page page-home is-active" id="home" tabindex="-1" aria-label="Home">
+        <img class="home-deco tulips" src="images/tulips.png" alt="">
+        <img class="home-deco flower-top" src="images/flower-pink.png" alt="">
+        <img class="home-deco lily-top" src="images/lily.png" alt="">
+        <img class="home-deco flower-edge" src="images/hibiscus.png" alt="">
 
-      <div class="hero-text">
-        <p class="caption">Hello, beautiful soul! Glad you stopped by. Take a moment to explore things about me.</p>
-        <a class="btn" href="#about">Explore</a>
-      </div>
-    </div>
+        <figure class="polaroid">
+          <img src="images/profile.jpg" alt="Black and white photo of Izamhie Bernil leaning on a wall">
+        </figure>
 
-    <div class="gallery content">
-      <img class="zoomable" src="images/gallery-cocktail.jpg" alt="A cocktail on an orange table">
-      <img class="zoomable" src="images/gallery-me.jpg" alt="Roller skating at a neon-lit rink">
-      <img class="zoomable" src="images/gallery-food.jpg" alt="A table full of pastries and sweets">
-      <img class="zoomable" src="images/gallery-sea.jpg" alt="A rocky shore under a blue sky">
-    </div>
-  </header>
+        <div class="name-block">
+          <img class="name-heart" src="images/heart-frame.png" alt="">
+          <h1 class="name-label"><span>Izamhie Bernil</span></h1>
+        </div>
 
-  <main>
+        <p class="caption home-text">Hello, beautiful soul! Welcome to my website. Take a moment to explore things about me.</p>
 
-    <!-- ===================== ABOUT ME ===================== -->
-    <section class="section about" id="about">
-      <img class="deco bow-outline" src="images/bow-outline.png" alt="">
-      <img class="deco swirl" src="images/swirl.png" alt="">
-      <img class="deco blossoms" src="images/blossoms.png" alt="">
-      <img class="deco heart" src="images/heart.png" alt="">
-      <img class="deco hibiscus" src="images/hibiscus.png" alt="">
-      <img class="deco bow-gingham" src="images/bow-gingham.png" alt="">
+        <nav class="home-nav" aria-label="Main menu">
+          <button class="pill" type="button" data-go="about">About Me</button>
+          <button class="pill" type="button" data-go="hobbies">Hobbies</button>
+          <button class="pill" type="button" data-go="projects">Projects</button>
+          <button class="pill" type="button" data-go="socials">Socials</button>
+          <button class="pill" type="button" data-go="guestbook">Guestbook</button>
+        </nav>
+      </section>
 
-      <div class="section-head content">
-        <h2 class="search-bar"><span>About Me</span></h2>
-      </div>
+      <!-- ===================== PAGE 2: ABOUT ME ===================== -->
+      <section class="page" id="about" tabindex="-1" aria-label="About Me">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>About Me</span></h2>
 
-      <div class="about-layout content">
-        <div class="collage">
-          <div class="collage-col col-a">
-            <figure class="photo fade">
-              <figcaption class="meet">Meet<br>Ashton</figcaption>
-              <img class="zoomable" src="images/cat-ashton.jpg" alt="Ashton the cat stretching on its back" loading="lazy">
-            </figure>
-            <figure class="photo photo-lilly fade">
-              <img class="zoomable" src="images/cat-lilly.jpg" alt="Lilly the cat lying on her back" loading="lazy">
-              <figcaption class="meet">Meet<br>Lilly</figcaption>
-            </figure>
-          </div>
+        <div class="page-body about-body">
+          <figure class="about-photo">
+            <img src="images/profile.jpg" alt="Black and white photo of Izamhie Bernil leaning on a wall">
+          </figure>
 
-          <div class="collage-col col-b">
-            <figure class="photo fade">
-              <img class="zoomable" src="images/about-ride.jpg" alt="Two riders in helmets at sunset" loading="lazy">
-            </figure>
-            <figure class="photo photo-road fade">
-              <img class="zoomable" src="images/about-road.jpg" alt="A quiet road lined with trees" loading="lazy">
-            </figure>
+          <div class="note note-about">
+            <p class="info"><strong>Nickname:</strong> Zham</p>
+            <p class="info"><strong>Course:</strong> BS IT</p>
+            <p class="info"><strong>School:</strong> Asia Pacific College</p>
+            <p class="about-text">Hi! I'm a 2nd year BS IT student. I'm most fond of Data Analytics, but I'm now learning to become a full stack developer. My skills and talent can always be sharpened more.</p>
           </div>
         </div>
 
-        <p class="caption about-text fade">In my free time, I play with my cats, travel around Manila, and learn more about my course.</p>
-      </div>
-    </section>
-
-    <!-- ===================== PROJECTS ===================== -->
-    <section class="section projects" id="projects">
-      <img class="deco bow-outline" src="images/bow-outline.png" alt="">
-      <img class="deco swirl" src="images/swirl.png" alt="">
-      <img class="deco blossoms" src="images/blossoms.png" alt="">
-      <img class="deco heart" src="images/heart.png" alt="">
-      <img class="deco hibiscus" src="images/hibiscus.png" alt="">
-      <img class="deco bow-gingham" src="images/bow-gingham.png" alt="">
-
-      <div class="section-head content">
-        <h2 class="search-bar"><span>Projects</span></h2>
-      </div>
-
-      <p class="caption projects-intro content fade">I haven't built a project on my own yet. These are group projects where I helped out.</p>
-
-      <article class="project content fade">
-        <img class="project-img zoomable" src="images/project-meteor-miner.jpg" alt="Meteor Miner game start screen" loading="lazy">
-        <div class="project-text">
-          <h3>Meteor Miner</h3>
-          <p class="caption">Our Data Structures final project: a space game that uses 5 algorithms. Dodge and destroy meteors to survive. I made the scoreboard, start screen, and menu buttons.</p>
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
         </div>
-      </article>
+      </section>
 
-      <article class="project content fade">
-        <img class="project-img zoomable" src="images/project-rethrift.jpg" alt="Re-Thrift website home page" loading="lazy">
-        <div class="project-text">
-          <h3>Re-Thrift</h3>
-          <p class="caption">Our UI/UX final project with Krissh: a thrift store website. Shop branded clothes sorted by era, price, and brand.</p>
+      <!-- ===================== PAGE 3: HOBBIES ===================== -->
+      <section class="page" id="hobbies" tabindex="-1" aria-label="Hobbies">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Hobbies</span></h2>
+
+        <div class="page-body hobbies-body">
+          <!-- Vue builds the buttons, mini photos and photo viewer here (js/components.js) -->
+          <div class="hobbies-left" id="gallery-app">
+            <photo-gallery></photo-gallery>
+          </div>
+
+          <div class="note">
+            <p>I spend my free time playing with my cats and going out to travel and explore.</p>
+          </div>
         </div>
-      </article>
 
-      <article class="project content fade">
-        <img class="project-img zoomable" src="images/project-natser.jpg" alt="Group photo at the NatServ outreach event" loading="lazy">
-        <div class="project-text">
-          <h3>NatServ Outreach</h3>
-          <p class="caption">My first time leading a NatServ project with Tourism Management. I found the barangay, and we gave school supplies and snacks to around 50 students.</p>
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
         </div>
-      </article>
-    </section>
+      </section>
 
-    <!-- ===================== REMINDER ===================== -->
-    <section class="section reminder" id="reminder">
-      <img class="deco bow-outline" src="images/bow-outline.png" alt="">
-      <img class="deco swirl" src="images/swirl.png" alt="">
-      <img class="deco blossoms" src="images/blossoms.png" alt="">
-      <img class="deco heart" src="images/heart.png" alt="">
-      <img class="deco hibiscus" src="images/hibiscus.png" alt="">
-      <img class="deco bow-gingham" src="images/bow-gingham.png" alt="">
+      <!-- ===================== PAGE 4: PROJECTS (intro) ===================== -->
+      <section class="page" id="projects" tabindex="-1" aria-label="Projects">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Projects</span></h2>
 
-      <div class="section-head content">
-        <h2 class="search-bar"><span>Reminder</span></h2>
-      </div>
+        <div class="page-body">
+          <p class="caption big-caption">I haven't built a project on my own yet. These are group projects where I helped out.</p>
+        </div>
 
-      <div class="reminder-body content">
-        <p class="caption fade">Thanks for stopping by! I'm proud to share these little parts of me with you.</p>
-      </div>
-    </section>
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
 
-  </main>
+      <!-- ===================== PAGE 5: PROJECT 1 ===================== -->
+      <section class="page" id="project-meteor" tabindex="-1" aria-label="Project: Meteor Miner">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Projects</span></h2>
 
-  <footer class="site-footer">
-    <p>Izamhie Bernil &middot; CF251 WEBPROG</p>
-  </footer>
+        <div class="page-body project-body">
+          <img class="project-img" src="images/project-meteor-miner.jpg" alt="Meteor Miner game start screen">
+          <div class="project-text">
+            <h3>Meteor Miner</h3>
+            <p class="caption">Our Data Structures final project: a space game with 5 algorithms. Dodge and destroy meteors to survive. I made the scoreboard, start screen, and menu buttons.</p>
+          </div>
+        </div>
 
-  <a href="#home" class="to-top" aria-label="Back to top">&uarr;</a>
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
 
+      <!-- ===================== PAGE 6: PROJECT 2 ===================== -->
+      <section class="page" id="project-rethrift" tabindex="-1" aria-label="Project: Re-Thrift">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Projects</span></h2>
+
+        <div class="page-body project-body">
+          <img class="project-img" src="images/project-rethrift.jpg" alt="Re-Thrift website home page">
+          <div class="project-text">
+            <h3>Re-Thrift</h3>
+            <p class="caption">Our UI/UX final project with Krissh: a thrift store website. Shop branded clothes sorted by era, price, and brand.</p>
+          </div>
+        </div>
+
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
+
+      <!-- ===================== PAGE 7: PROJECT 3 ===================== -->
+      <section class="page" id="project-natserv" tabindex="-1" aria-label="Project: NatServ Outreach">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Projects</span></h2>
+
+        <div class="page-body project-body">
+          <img class="project-img" src="images/project-natserv.jpg" alt="Group photo at the NatServ outreach event">
+          <div class="project-text">
+            <h3>NatServ Outreach</h3>
+            <p class="caption">My first time leading a NatServ project with Tourism Management. I found the barangay, and we gave school supplies and snacks to around 50 students.</p>
+          </div>
+        </div>
+
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
+
+      <!-- ===================== PAGE 8: SOCIALS ===================== -->
+      <section class="page" id="socials" tabindex="-1" aria-label="Socials">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Socials</span></h2>
+
+        <div class="page-body socials-body">
+          <div class="social-grid">
+
+            <a class="social-card" href="https://github.com/RAM-izamhie" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">
+                <!-- GitHub logo -->
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">GitHub</span>
+                <span class="social-handle">RAM-izamhie</span>
+              </span>
+              <span class="social-open">Visit</span>
+            </a>
+
+            <a class="social-card" href="https://www.linkedin.com/in/izamhie-bernil-342240378/" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">
+                <!-- LinkedIn logo -->
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">LinkedIn</span>
+                <span class="social-handle">Izamhie Bernil</span>
+              </span>
+              <span class="social-open">Visit</span>
+            </a>
+
+            <a class="social-card" href="https://www.facebook.com/share/1Cgj35hdpk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">
+                <!-- Facebook logo -->
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">Facebook</span>
+                <span class="social-handle">Izamhie Bernil</span>
+              </span>
+              <span class="social-open">Visit</span>
+            </a>
+
+          </div>
+        </div>
+
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
+
+      <!-- ===================== PAGE 9: GUESTBOOK ===================== -->
+      <section class="page" id="guestbook" tabindex="-1" aria-label="Guestbook">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Guestbook</span></h2>
+
+        <!-- Vue builds the form and the messages here (js/components.js) -->
+        <div class="page-body guestbook-body" id="guestbook-app">
+          <guestbook></guestbook>
+        </div>
+
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Home</button>
+          <button class="round" type="button" data-next aria-label="Next page">&#8250;</button>
+        </div>
+      </section>
+
+      <!-- ===================== PAGE 10: REMINDER ===================== -->
+      <section class="page" id="reminder" tabindex="-1" aria-label="Reminder">
+        <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="search-title"><span>Reminder</span></h2>
+
+        <div class="page-body">
+          <p class="caption big-caption">Thanks for stopping by! I'm proud to share these little parts of me with you.</p>
+        </div>
+
+        <p class="footer-line">Izamhie Bernil &middot; CF251 WEBPROG</p>
+
+        <div class="book-nav">
+          <button class="round" type="button" data-prev aria-label="Previous page">&#8249;</button>
+          <button class="pill small" type="button" data-go="home">Back to start</button>
+        </div>
+      </section>
+
+    </div><!-- end .book -->
+
+    <!-- Butterflies and fairies fly in here -->
+    <div class="magic" id="magic" aria-hidden="true"></div>
+  </div><!-- end .stage -->
+
+  <!-- Vue.js 3 (loaded from the internet), then our components, then the book code -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
